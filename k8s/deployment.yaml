@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netflix-clone
+  namespace: default
+  labels:
+    app: netflix-clone
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: netflix-clone
+  template:
+    metadata:
+      labels:
+        app: netflix-clone
+    spec:
+      containers:
+        - name: netflix-clone
+          image: salehaa/netflix
+
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000   # or whatever port your app runs on
+          env:
+            - name: TMDB_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: netflix-clone-secrets
+                  key: tmdbApiKey

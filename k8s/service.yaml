@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: netflix-clone-service
+  namespace: default
+spec:
+  selector:
+    app: netflix-clone
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 80           # exposed externally
+      targetPort: 3000   # maps to container port
